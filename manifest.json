@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "链接预览助手 V2",
+  "version": "2.0.0",
+  "description": "鼠标悬停在链接上，智能显示可拖动、可调整大小的预览窗口，让浏览更高效！",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "permissions": [],
+  "host_permissions": ["<all_urls>"],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

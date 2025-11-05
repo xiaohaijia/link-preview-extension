@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图标生成器 - 链接预览插件</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 800px;
+      width: 100%;
+    }
+
+    h1 {
+      color: #2d3748;
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+
+    .subtitle {
+      color: #718096;
+      margin-bottom: 40px;
+      font-size: 16px;
+    }
+
+    .instructions {
+      background: #f7fafc;
+      border-left: 4px solid #667eea;
+      padding: 20px;
+      margin-bottom: 30px;
+      border-radius: 8px;
+    }
+
+    .instructions h3 {
+      color: #2d3748;
+      margin-bottom: 10px;
+    }
+
+    .instructions ol {
+      margin-left: 20px;
+      color: #4a5568;
+      line-height: 1.8;
+    }
+
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .icon-item {
+      text-align: center;
+      padding: 20px;
+      background: #f7fafc;
+      border-radius: 12px;
+      transition: transform 0.2s;
+    }
+
+    .icon-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    canvas {
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      background: white;
+    }
+
+    .icon-label {
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      color: #718096;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 图标生成器</h1>
+    <p class="subtitle">为链接预览Chrome插件生成图标</p>
+
+    <div class="instructions">
+      <h3>📝 使用说明：</h3>
+      <ol>
+        <li>点击下方对应尺寸的"下载"按钮</li>
+        <li>将下载的图标文件重命名（如icon16.png, icon48.png, icon128.png）</li>
+        <li>将图标文件放入项目的 <code>icons/</code> 文件夹</li>
+        <li>加载插件到Chrome浏览器即可使用</li>
+      </ol>
+    </div>
+
+    <div class="icons-grid">
+      <div class="icon-item">
+        <canvas id="icon16" width="16" height="16"></canvas>
+        <div class="icon-label">16x16 像素</div>
+        <button onclick="downloadIcon('icon16', 16)">下载 icon16.png</button>
+      </div>
+
+      <div class="icon-item">
+        <canvas id="icon48" width="48" height="48"></canvas>
+        <div class="icon-label">48x48 像素</div>
+        <button onclick="downloadIcon('icon48', 48)">下载 icon48.png</button>
+      </div>
+
+      <div class="icon-item">
+        <canvas id="icon128" width="128" height="128"></canvas>
+        <div class="icon-label">128x128 像素</div>
+        <button onclick="downloadIcon('icon128', 128)">下载 icon128.png</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      💡 提示：图标已自动生成并显示在上方，点击下载按钮即可保存
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 绘制图标
+     * @param {string} canvasId - Canvas元素ID
+     * @param {number} size - 图标尺寸
+     */
+    function drawIcon(canvasId, size) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+
+      // 清空画布
+      ctx.clearRect(0, 0, size, size);
+
+      // 绘制渐变背景
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#667eea');
+      gradient.addColorStop(1, '#764ba2');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+
+      // 绘制圆角（模拟Chrome插件图标样式）
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      const radius = size * 0.15;
+      ctx.moveTo(radius, 0);
+      ctx.lineTo(size - radius, 0);
+      ctx.quadraticCurveTo(size, 0, size, radius);
+      ctx.lineTo(size, size - radius);
+      ctx.quadraticCurveTo(size, size, size - radius, size);
+      ctx.lineTo(radius, size);
+      ctx.quadraticCurveTo(0, size, 0, size - radius);
+      ctx.lineTo(0, radius);
+      ctx.quadraticCurveTo(0, 0, radius, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      // 绘制链接图标符号
+      ctx.strokeStyle = 'white';
+      ctx.fillStyle = 'white';
+      ctx.lineWidth = size * 0.08;
+      ctx.lineCap = 'round';
+
+      // 计算链环位置
+      const centerX = size / 2;
+      const centerY = size / 2;
+      const linkSize = size * 0.4;
+
+      // 左侧链环
+      ctx.beginPath();
+      ctx.arc(centerX - linkSize * 0.3, centerY, linkSize * 0.35, Math.PI * 0.5, Math.PI * 1.5);
+      ctx.stroke();
+
+      // 右侧链环
+      ctx.beginPath();
+      ctx.arc(centerX + linkSize * 0.3, centerY, linkSize * 0.35, Math.PI * 1.5, Math.PI * 0.5);
+      ctx.stroke();
+
+      // 中间连接线
+      ctx.beginPath();
+      ctx.moveTo(centerX - linkSize * 0.2, centerY);
+      ctx.lineTo(centerX + linkSize * 0.2, centerY);
+      ctx.stroke();
+
+      // 添加小星星装饰（仅大尺寸图标）
+      if (size >= 48) {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+        drawStar(ctx, size * 0.2, size * 0.2, 5, size * 0.06, size * 0.03);
+        drawStar(ctx, size * 0.8, size * 0.8, 5, size * 0.05, size * 0.025);
+      }
+    }
+
+    /**
+     * 绘制星星
+     */
+    function drawStar(ctx, cx, cy, spikes, outerRadius, innerRadius) {
+      let rot = Math.PI / 2 * 3;
+      let x = cx;
+      let y = cy;
+      const step = Math.PI / spikes;
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - outerRadius);
+
+      for (let i = 0; i < spikes; i++) {
+        x = cx + Math.cos(rot) * outerRadius;
+        y = cy + Math.sin(rot) * outerRadius;
+        ctx.lineTo(x, y);
+        rot += step;
+
+        x = cx + Math.cos(rot) * innerRadius;
+        y = cy + Math.sin(rot) * innerRadius;
+        ctx.lineTo(x, y);
+        rot += step;
+      }
+
+      ctx.lineTo(cx, cy - outerRadius);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    /**
+     * 下载图标
+     * @param {string} canvasId - Canvas元素ID
+     * @param {number} size - 图标尺寸
+     */
+    function downloadIcon(canvasId, size) {
+      const canvas = document.getElementById(canvasId);
+      const link = document.createElement('a');
+      link.download = `icon${size}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // 页面加载时绘制所有图标
+    window.onload = function() {
+      drawIcon('icon16', 16);
+      drawIcon('icon48', 48);
+      drawIcon('icon128', 128);
+    };
+  </script>
+</body>
+</html>

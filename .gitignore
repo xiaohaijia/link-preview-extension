@@ -1,0 +1,28 @@
+# IDE和编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude Code
+.claude/
+
+# 备份文件
+*.backup
+*.bak
+
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node modules (如果将来使用)
+node_modules/
+
+# 日志文件
+*.log
+
+# 临时文件
+tmp/
+temp/
